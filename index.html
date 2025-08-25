@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>🎉 Surprise 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: white;
+      font-size: 3rem;
+      height: 100vh;
+      text-align: center;
+      overflow-x: hidden;
+      transition: background 1s ease;
+    }
+
+    /* Jumpscare */
+    #scare {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 10rem;
+      animation: zoom 0.3s infinite alternate, shake 0.1s infinite;
+    }
+    @keyframes zoom {
+      from { transform: scale(1); }
+      to { transform: scale(1.4); }
+    }
+    @keyframes shake {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(-15px, 15px); }
+      50% { transform: translate(15px, -15px); }
+      75% { transform: translate(-15px, -15px); }
+      100% { transform: translate(15px, 15px); }
+    }
+
+    /* Birthday */
+    #birthday {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      font-size: 2rem;
+      padding: 2rem;
+      color: white;
+    }
+
+    /* Gradient Background */
+    .party {
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a18cd1);
+      background-size: 400% 400%;
+      animation: gradient 10s ease infinite;
+    }
+    @keyframes gradient {
+      0% {background-position:0% 50%}
+      50% {background-position:100% 50%}
+      100% {background-position:0% 50%}
+    }
+
+    /* Confetti */
+    .confetti {
+      position: absolute;
+      top: -10vh;
+      font-size: 2rem;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(720deg); }
+    }
+
+    /* Baris ucapan animasi */
+    .line {
+      opacity: 0;
+      transform: translateY(50px) scale(0.8);
+      animation: popUp 1s forwards;
+    }
+    @keyframes popUp {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .emojiRow {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Jumpscare -->
+  <div id="scare">👹</div>
+
+  <!-- Birthday -->
+  <div id="birthday">
+    <div class="emojiRow">🎂🎉🎊🥳🎁</div>
+    <div id="text"></div>
+  </div>
+
+  <!-- Lagu Happy Birthday -->
+  <audio id="song" preload="auto">
+    <source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid" type="audio/midi">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    🎶 Browser kamu tak support audio 🎶
+  </audio>
+
+  <script>
+    const lines = [
+      "🎈 Selamat Hari Jadi Zidan 🎈",
+      "✨ Semoga panjang umur ✨",
+      "💰 Murah rezeki 💰",
+      "😎 Makin hensem ✨ makin ganteng 💪",
+      "❤️ Kur tambah cinta zidan❤️",
+      "😂tantri Buang 🐷",
+      "Gani hensem anjing ",
+      " Bodo anjing babi ",
+      " Gani sial pukimak asu "
+    ];
+
+    // Tukar jumpscare ke ucapan
+    setTimeout(() => {
+      document.getElementById("scare").style.display = "none";
+      document.body.classList.add("party");
+      document.getElementById("birthday").style.display = "flex";
+
+      // mainkan lagu
+      document.getElementById("song").play();
+
+      showLines();
+      setInterval(startConfetti, 400);
+    }, 2000);
+
+    // Papar baris satu-satu dengan animasi + auto scroll
+    let idx = 0;
+    function showLines() {
+      if (idx < lines.length) {
+        const div = document.createElement("div");
+        div.className = "line";
+        div.innerText = lines[idx];
+        document.getElementById("text").appendChild(div);
+
+        // auto scroll smooth ke bawah
+        window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+
+        idx++;
+        setTimeout(showLines, 1500); // delay antara baris
+      }
+    }
+
+    // Confetti generator
+    function startConfetti() {
+      const emojis = ["🎉","🎊","✨","🎂","🥳","🎁","🎈"];
+      let conf = document.createElement("div");
+      conf.className = "confetti";
+      conf.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+      conf.style.left = Math.random() * 100 + "vw";
+      conf.style.animationDuration = (3 + Math.random()*3) + "s";
+      document.body.appendChild(conf);
+      setTimeout(() => conf.remove(), 6000);
+    }
+  </script>
+</body>
+</html>
